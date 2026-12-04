@@ -1,0 +1,66 @@
+{
+    "layer": "top",
+    "width": 1270,
+    "margin-top": 0,
+    "modules-left": [
+        "hyprland/workspaces",
+        "sway/mode"
+    ],
+    "modules-center": [
+        "sway/window",
+        "clock"
+    ],
+    "modules-right": [
+        "network",
+        "pulseaudio",
+        "battery",
+        "custom/control"
+    ],
+    "custom/control": {
+        "format": "\ue2f0",
+        "tooltip-format": "Control panel (Alt+I)",
+        "on-click": "python3 -B \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/hyprcontrol/panel.py\""
+    },
+    "sway/window": {
+        "max-length": 50
+    },
+    "battery": {
+        "format": "{icon}",
+        "tooltip-format": "Battery: {capacity}%",
+        "states": {
+            "warning": 20,
+            "critical": 5
+        },
+        "format-icons": [
+            "\ue0be", "\ue0be", "\ue0c4", "\ue0c4", "\ue0c6", "\ue0c6", "\ue0c2", "\ue0c2", "\ue0c0", "\ue0c0"
+        ]
+    },
+    "clock": {
+        "format-alt": "{:%a, %d. %b  %H:%M}"
+    },
+    "pulseaudio": {
+        "format": "\ue44a",
+        "format-bluetooth": "<span size='80%'>\ue0da</span>",
+        "format-muted": "\ue45c",
+        "format-bluetooth-muted": "\ue45c",
+        "scroll-step": 1,
+        "on-click": "pavucontrol"
+    },
+    "network": {
+        "format": "{ipaddr}",
+        "format-wifi": "{ipaddr}",
+        "format-disconnected": "<span font_family='Phosphor' size='130%'>\ue4f2</span>",
+        "tooltip-format": "{ifname}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 50
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "persistent-workspaces": {
+            "*": 5, 
+            "HDMI-A-1": 3 
+        }
+    }
+}
